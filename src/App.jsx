@@ -77,51 +77,31 @@ const App = () => {
         </div>
   
         <ul className="Nav_linkz">
-          <a className="home" href="#home">
-            Home
-          </a>
-          <a className="otherLink" href="#about">
-            About
-          </a>
-          <a className="otherLink" href="#skill">
-            Skill
-          </a>
-          <a className="otherLink" href="#project">
-            Project
-          </a>
-          <a className="otherLink" href="#contact">
-            Contact
-          </a>
+          <a className="home" href="#home"> Home</a>
+          <a className="otherLink" href="#about">About</a>
+          <a className="otherLink" href="#skill">Skill</a>
+          <a className="otherLink" href="#project">Project</a>
+          <a className="otherLink" href="#contact"> Contact</a>
         </ul>
 
         <button className="btnNav">Hire Me</button>
       </motion.nav>
       <motion.div
-        className="mobile_linkz"
-        initial={{ x: "100vw" }}
-        animate={{ x: 0 }}
-        transition={{
-          type: "spring",
-          delay: 1.5,
-          duration: 3.5,
-          stiffness: 140,
-        }}
-      >
-        <a className="home_link" href="#home">
-          Home
-        </a>
-        <a className="linkz" href="#about">
-          about
-        </a>
-        <a className="linkz" href="#skill">
-          Skill
-        </a>
-        <a className="linkz" href="#project">
-          Project
-        </a>
-        <a className="linkz" href="#contact">
-          Contact
-        </a>
+              className="mobile_linkz"
+              initial={{ x: "100vw" }}
+              animate={{ x: 0 }}
+              transition={{
+                type: "spring",
+                delay: 1.5,
+                duration: 3.5,
+                stiffness: 140,
+                 }}
+        >
+        <a className="home_link" href="#home"> Home </a>
+        <a className="linkz" href="#about"> about</a>
+        <a className="linkz" href="#skill"> Skill</a>
+        <a className="linkz" href="#project"> Project</a>
+        <a className="linkz" href="#contact"> Contact</a>
       </motion.div>
     </div>
 
@@ -171,17 +151,17 @@ const App = () => {
                 stiffness: 140,
             }}
           >
-            <a href="https://github.com/Kelvinkab070">
-              <img className="img" src={git} alt="#GitHub" />
+            <a href="https://github.com/Kelvinkab070"> 
+               <img className="img" src={git} alt="#GitHub" />
             </a>
-            <a href="https://www.linkedin.com/in/abiodun-ayodele-76657327a/">
-              <img className="img" src={linkden} alt="#Linkden" />
+            <a href="https://www.linkedin.com/in/abiodun-ayodele-76657327a/"> 
+               <img className="img" src={linkden} alt="#Linkden" />
             </a>
             <a href="https://x.com/AbiodunOLa_k">
-              <img className="img" src={x} alt="#Twitter" />
+               <img className="img" src={x} alt="#Twitter" />
             </a>
-            <a href="https://web.facebook.com/kelvinkab070">
-              <img className="img" src={facebook} alt="#facebook" />
+            <a href="https://web.facebook.com/kelvinkab070"> 
+                <img className="img" src={facebook} alt="#facebook" />
             </a>
           </motion.div>
         </section>
@@ -348,7 +328,7 @@ const App = () => {
             <div class="flex flex-col gap-1.5">
               <h1>My Experience</h1>
               <p>2025-present Frontend Development(@larvaTech Academy)</p>
-              <p>2022-2024 exploring Web Development, Web3 & Modeal Teach</p>
+              <p>2022-2024 exploring Web Development, Web3 & Modern Tech</p>
             </div>
           </div>
 

@@ -11,7 +11,7 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
-    font-family: "Roboto", sans-serif;
+    
 }
 
 html, body {
@@ -19,6 +19,7 @@ html, body {
     min-height: 100vh;
     scroll-behavior: smooth;
     position: relative;
+    font-family: "Covered By Your Grace", cursive;
 }
 html{
     overflow-x: hidden;
@@ -607,6 +608,9 @@ body {
 @media screen and (max-width: 768px) {
 
     /* NAVBAR */
+    body{
+        font-family: "Roboto", sans-serif;
+    }
 
     .navbar {
         padding: 5px 15px;
