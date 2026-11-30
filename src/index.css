@@ -90,7 +90,7 @@ body {
     z-index: 1000;
     display: flex;
     flex-direction: column;
-    margin: 5px 30px;
+    margin: 25px 30px;
     width: calc(100% - 60px);
 }
 
@@ -236,7 +236,7 @@ body {
     border-radius: 5px;
 }
 .alien{
-    width: 650px;
+    width: 450px;
     border-radius: 50%;
     transform: translate(-150px, 50px);
     position: relative;
@@ -517,6 +517,7 @@ body {
      background-color: #7167ad11;
      width: 450px;
      border-radius: 10px;
+     position: relative;
    }
    .contact h1{
      font-size: 20px;
@@ -549,6 +550,8 @@ body {
       cursor: pointer;
       width: 130px;
       border-radius: 10px;
+      position: absolute;
+      right: 20px;
    }
 
    /* < =============== FOOTER ===============> */

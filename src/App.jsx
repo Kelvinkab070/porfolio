@@ -1,5 +1,5 @@
 import React from "react";
-import { delay, motion } from "framer-motion";
+import { delay, easeInOut, hover, motion, scale, transform } from "framer-motion";
 import git from "./assets/gitHubz.png";
 import x from "./assets/x.png";
 import linkden from "./assets/linked.png";
@@ -55,6 +55,8 @@ const variantHeroP ={
       }
 }
 
+
+
 const App = () => {
   const current = new Date();
   const today = current.getFullYear();
@@ -84,7 +86,19 @@ const App = () => {
           <a className="otherLink" href="#contact"> Contact</a>
         </ul>
 
-        <button className="btnNav">Hire Me</button>
+        <motion.button
+          whileHover={{
+                  scale:1.1,
+                  textShadow: "0px 0px 4px #fff",
+                  boxShadow: "0px 0px 8px #fff",
+                  transition:{
+                    duration:0.4,
+                    repeat: Infinity,
+                    repeatType: 'reverse',
+                    ease:"easeInOut"
+                  }
+          }}
+         className="btnNav"> <a href="#contact">Hire Me</a></motion.button>
       </motion.nav>
       <motion.div
               className="mobile_linkz"
@@ -165,13 +179,22 @@ const App = () => {
             </a>
           </motion.div>
         </section>
-        <div>
+        <motion.div
+           drag
+           dragConstraints={{left:0, right:0, bottom:0, top:0}}
+           dragElastic={0.8}
+        >
           <img className="alien" src={alien} alt="" />
-        </div>
+        </motion.div>
       </div>
 
       {/* ========== About me ========== */}
-      <section id="about" className="aboutMe">
+      <motion.section id="about" className="aboutMe"
+           initial={{opacity:0, y:100}}
+           whileInView={{opacity:1, y:0}}
+           viewport={{once:true, amount:0.3}}
+           transition={{duration:1}}
+      >
         <div className="about_deta">
           <motion.h3
             className="about"
@@ -229,11 +252,16 @@ const App = () => {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ========== MY SERVICE ========== */}
 
-      <section id="" className="myService">
+      <motion.section id="" className="myService"
+          initial={{opacity:0, y:100}}
+           whileInView={{opacity:1, y:0}}
+           viewport={{once:true, amount:0.3}}
+           transition={{duration:1, delay:0.5}}
+      >
         <p className="myS_p">My Service</p>
         <h1 className="myService_H1">What I Offer</h1>
         <div className="mySkill_page">
@@ -259,7 +287,7 @@ const App = () => {
           </div>
           <img className="image" src={laptop} alt="" />
         </div>
-      </section>
+      </motion.section>
 
       {/* <=============== FEATURED PROJECTS ===============> */}
       <section id="project" className="project_parent">
@@ -276,9 +304,18 @@ const App = () => {
                 <h2>Weather App</h2>
                 <p>A real-time weather App using openWeather API</p>
               </div>
-              <div className="Applive_demo">
+              <motion.div className="Applive_demo"
+                          whileHover={{
+                          scale:1.1,
+                          boxShadow: "0px 0px 8px #fff",
+                          transition:{
+                            duration:0.2,
+                            ease:"easeInOut"
+                          }
+                  }}
+              >
                 <a href="https://weatherapp-lake-tau.vercel.app/">Live Demo</a>
-              </div>
+              </motion.div>
             </div>
           </div>
           <div className="project_d1">
@@ -290,9 +327,18 @@ const App = () => {
                 <h2>Todo App</h2>
                 <p>A simple and interactive todo list app.</p>
               </div>
-              <div className="Applive_demo">
+              <motion.div className="Applive_demo"
+                         whileHover={{
+                          scale:1.1,
+                          boxShadow: "0px 0px 8px #fff",
+                          transition:{
+                            duration:0.2,
+                            ease:"easeInOut"
+                          }
+                  }}
+              >
                 <a href="https://todo-list-mylist.vercel.app/">Live Demo</a>
-              </div>
+              </motion.div>
             </div>
           </div>
           <div className="project_d1">
@@ -304,9 +350,18 @@ const App = () => {
                 <h2>Learning App</h2>
                 <p>A simple A, B, C, ...Z leaning app for children</p>
               </div>
-              <div className="Applive_demo">
+              <motion.div className="Applive_demo"
+                     whileHover={{
+                          scale:1.1,
+                          boxShadow: "0px 0px 8px #fff",
+                          transition:{
+                            duration:0.2,
+                            ease:"easeInOut"
+                          }
+                  }}
+              >
                 <a href="https://learningapp-black.vercel.app/">Live Demo</a>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -320,9 +375,9 @@ const App = () => {
             <div className="E-style">
               <p className="E">E</p>
               <div className="di"></div>
-              <p className="e">e</p>
+              <p className="e">x</p>
               <div className="dii"></div>
-              <p className="e">e</p>
+              <p className="e">p</p>
               <div className="di"></div>
             </div>
             <div class="flex flex-col gap-1.5">
@@ -357,9 +412,21 @@ const App = () => {
                       <p class="contactPp">Ibadan, Nigeria</p>
                     </div>
                   </div>
-                  <div className="sendMessage">
-                    <a href="https://wa.me/2349035950111">Send Message</a>
-                  </div>
+                  <motion.div className="sendMessage"
+                     animate={{
+                          scale:1.1,
+                          textShadow: "0px 0px 4px #fff",
+                          boxShadow: "0px 0px 8px #fff",
+                          transition:{
+                            duration:0.4,
+                            repeat: Infinity,
+                            repeatType: 'reverse',
+                            ease:"easeInOut"
+                           }
+                        }}
+                          >
+                            <a href="https://wa.me/2349035950111">Send Message</a>
+                  </motion.div>
                 </section>
               </div>
             </section>
