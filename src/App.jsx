@@ -1,4 +1,5 @@
 import React from "react";
+import { useState, useEffect } from "react";
 import { delay, easeInOut, hover, motion, scale, transform } from "framer-motion";
 import git from "./assets/gitHubz.png";
 import x from "./assets/x.png";
@@ -25,6 +26,13 @@ import phone from "./assets/phone.png";
 import email from "./assets/new-email.png";
 import contact from "./assets/contact-us.png";
 import arrow from "./assets/up-arrow.png";
+import home from "./assets/homeIcon.svg";
+import contactIcon from "./assets/contactIcon.svg";
+import about from "./assets/aboutIcon.svg";
+import project from "./assets/projectIcon.svg";
+import darkModeIcon from "./assets/darkMode.svg";
+import lightMode from "./assets/lightMode.svg";
+import verified from './assets/verified.svg';
 
 const variantNav = {
       hidden:{
@@ -57,9 +65,25 @@ const variantHeroP ={
 
 
 
+
+
 const App = () => {
+
+  const [darkMode, setDarkMode] = useState(true);
+  
+  function toggleDarkMode() {
+     setDarkMode(!darkMode);
+  }
+
+ useEffect(() => {
+  document.body.classList.toggle('darkMode', darkMode);
+  document.body.classList.toggle('lightMode', !darkMode);
+}, [darkMode]);
+
+
   const current = new Date();
   const today = current.getFullYear();
+
   return (
     <div className="App">
       {/* ========== navbar ========== */}
@@ -85,7 +109,9 @@ const App = () => {
           <a className="otherLink" href="#project">Project</a>
           <a className="otherLink" href="#contact"> Contact</a>
         </ul>
-
+        <button className="darkModeBTN" onClick={toggleDarkMode}>
+          {darkMode ? <img src={lightMode} alt="Light Mode" /> : <img src={darkModeIcon} alt="Dark Mode" />}
+        </button>
         <motion.button
           whileHover={{
                   scale:1.1,
@@ -100,23 +126,6 @@ const App = () => {
           }}
          className="btnNav"> <a href="#contact">Hire Me</a></motion.button>
       </motion.nav>
-      <motion.div
-              className="mobile_linkz"
-              initial={{ x: "100vw" }}
-              animate={{ x: 0 }}
-              transition={{
-                type: "spring",
-                delay: 1.5,
-                duration: 3.5,
-                stiffness: 140,
-                 }}
-        >
-        <a className="home_link" href="#home"> Home </a>
-        <a className="linkz" href="#about"> about</a>
-        <a className="linkz" href="#skill"> Skill</a>
-        <a className="linkz" href="#project"> Project</a>
-        <a className="linkz" href="#contact"> Contact</a>
-      </motion.div>
     </div>
 
       {/* <========== Hero Section ==========> */}
@@ -134,7 +143,7 @@ const App = () => {
               animate={{opacity:1}}
               transition={{type:"tween", delay:1, duration:2}}
           >
-            <h1 className="hero_h1">Abiodun Ayodele.. </h1>
+            <h1 className="hero_h1" clas="max-sm:hidden" >Abiodun Ayodele.. </h1>
             <h1 className="hero_h11">Frontend Developer</h1>
           </motion.div>
           <motion.div className="hero_p"
@@ -186,6 +195,72 @@ const App = () => {
         >
           <img className="alien" src={alien} alt="" />
         </motion.div>
+      </div>
+
+      {/* <========== Hero Section Mobile ==========> */}
+      <div className="hero_section_mobile" id="home">
+        <section className="hero_mobile">
+           
+           <div className="hero_mobile_header">
+                 <img src={alien} alt="" />
+                 <div className="hero_mobile_header_text">
+                   <h2 className="hero_h2_mobile" >Abiodun AS </h2>
+                   <img src={verified} alt="Verified" />
+                 </div>
+                 
+           </div>
+
+          <motion.div
+              initial={{opacity:0}}
+              animate={{opacity:1}}
+              transition={{type:"tween", delay:1, duration:2}}
+            >
+            <div className="hellofrontend" >
+              <h1>Frontend Developer  </h1>
+            </div>  
+          </motion.div>
+          <motion.div className="hero_p_mobile"
+              variants={variantHeroP}
+              initial="hidden"
+              animate="visible"
+          >
+            <p>I build clean, performat, and accessible web experiences</p>
+            <p>focused on React, Javascript and mordern web technologies</p>
+          </motion.div>
+          <motion.div className="heroBTN"
+             variants={variantHeroP}
+              initial="hidden"
+              animate="visible"
+          >
+            <button className="hero_btn">
+              <a href="">View My Projects</a>
+            </button>
+            <button className="hero_btn2">Download CV</button>
+          </motion.div>
+          <motion.div className="hero_medial"
+               initial={{ x: "100vw" }}
+             animate={{ x: 0 }}
+             transition={{
+                type: "spring",
+                delay: 1.5,
+                duration: 3.5,
+                stiffness: 140,
+            }}
+          >
+            <a href="https://github.com/Kelvinkab070"> 
+               <img className="img" src={git} alt="#GitHub" />
+            </a>
+            <a href="https://www.linkedin.com/in/abiodun-ayodele-76657327a/"> 
+               <img className="img" src={linkden} alt="#Linkden" />
+            </a>
+            <a href="https://x.com/AbiodunOLa_k">
+               <img className="img" src={x} alt="#Twitter" />
+            </a>
+            <a href="https://web.facebook.com/kelvinkab070"> 
+                <img className="img" src={facebook} alt="#facebook" />
+            </a>
+          </motion.div>
+        </section>
       </div>
 
       {/* ========== About me ========== */}
@@ -251,6 +326,7 @@ const App = () => {
               <p>GitHub</p>
             </div>
           </div>
+
         </div>
       </motion.section>
 
@@ -360,7 +436,7 @@ const App = () => {
                           }
                   }}
               >
-                <a href="https://learningapp-black.vercel.app/">Live Demo</a>
+                <a href="https://learningapp-black.vercel.app/">Unfinished</a>
               </motion.div>
             </div>
           </div>
@@ -473,6 +549,25 @@ const App = () => {
           </a>
         </div>
       </footer>
+
+      <section className="mobile_nav">
+           <motion.div
+              className="mobile_linkz"
+              initial={{ x: "100vw" }}
+              animate={{ x: 0 }}
+              transition={{
+                type: "spring",
+                delay: 1.5,
+                duration: 3.5,
+                stiffness: 140,
+                 }}
+        >
+        <a className="home_link" href="#home"> <img src={home} alt="Home" /> </a>
+        <a className="linkz" href="#about"> <img src={about} alt="About" /> </a>
+        <a className="linkz" href="#project"> <img src={project} alt="Project" /> </a>
+        <a className="linkz" href="#contact"> <img src={contactIcon} alt="Contact" /> </a>
+      </motion.div>
+      </section>
     </div>
   );
 };
